@@ -233,6 +233,44 @@ def refine_crest(plates, codes, surfaces, rgb, taper=False):
             (312, 675),
         ],
     )
+    # The window shows between the carved crown and the descending right
+    # rail. Follow the top edge of the rail in the source raster at each
+    # art-grid column so the carving cannot illuminate that recess.
+    rail_x = np.arange(389, 450, PITCH)
+    rail_y = [
+        628,
+        630,
+        632,
+        635,
+        646,
+        647,
+        647,
+        648,
+        650,
+        651,
+        653,
+        655,
+        655,
+        655,
+        657,
+        658,
+        660,
+        662,
+        663,
+        664,
+        666,
+        667,
+        669,
+        671,
+        672,
+        674,
+        676,
+        678,
+        680,
+        680,
+        683,
+    ]
+    crest = crest & ((x < rail_x[0]) | (y >= np.interp(x, rail_x, rail_y)))
     finial = art_polygon(
         shape,
         [
